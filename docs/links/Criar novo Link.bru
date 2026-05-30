@@ -1,0 +1,27 @@
+meta {
+  name: Criar novo Link
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3333/api/links
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFLU1JNRVpSRDEyV01FUkZNREhRSjJZQVIiLCJleHAiOjE3ODAxODQwNzcsImlhdCI6MTc4MDA5NzY3N30.z0xHvvTSoihikjCu1ef3VUL2_Sc8XIkfholdA0oteBE
+}
+
+body:json {
+  {
+    "original_url": "https://www.instagram.com/papitoqa",
+    "title": "Meu Instagram"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

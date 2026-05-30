@@ -1,15 +1,8 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '../../support/fixtures'
 import { getUser } from '../../support/factories/user'
-import { authService } from '../../support/services/auth'
 
 test.describe('POST /auth/register', () => {
-    let auth
-
-    test.beforeEach(({ request }) => {
-        auth = authService(request)
-    })
-
-    test('deve cadastrar um novo usuário', async ({ request }) => {
+    test('deve cadastrar um novo usuário', async ({ auth }) => {
         const user = getUser()
 
         const response = await auth.createUser(user)
@@ -23,7 +16,7 @@ test.describe('POST /auth/register', () => {
         expect(responseBody.user).not.toHaveProperty('password')
     })
 
-    test('não deve cadastrar quando o email já estiver em uso', async ({ request }) => {
+    test('não deve cadastrar quando o email já estiver em uso', async ({ auth }) => {
         const user = getUser()
         const preCondition = await auth.createUser(user)
         expect(preCondition.status()).toBe(201)
@@ -35,7 +28,7 @@ test.describe('POST /auth/register', () => {
         expect(responseBody).toHaveProperty('message', 'Este e-mail já está em uso. Por favor, tente outro.')
     })
 
-    test('não deve cadastrar quando o email é incorreto', async ({ request }) => {
+    test('não deve cadastrar quando o email é incorreto', async ({ auth }) => {
         const user = {
             name: 'Carlos Henrique',
             email: '"carlos&henrique.dev',
@@ -49,7 +42,7 @@ test.describe('POST /auth/register', () => {
         expect(responseBody).toHaveProperty('message', 'O campo \'Email\' deve ser um email válido')
     })
 
-    test('não deve cadastrar quando o nome não é informado', async ({ request }) => {
+    test('não deve cadastrar quando o nome não é informado', async ({ auth }) => {
         const user = {
             email: 'carlos@henrique.dev',
             password: 'pwd123'
@@ -62,7 +55,7 @@ test.describe('POST /auth/register', () => {
         expect(responseBody).toHaveProperty('message', 'O campo \'Name\' é obrigatório')
     })
 
-    test('não deve cadastrar quando o email não é informado', async ({ request }) => {
+    test('não deve cadastrar quando o email não é informado', async ({ auth }) => {
         const user = {
             name: 'Carlos Henrique',
             password: 'pwd123'
@@ -75,7 +68,7 @@ test.describe('POST /auth/register', () => {
         expect(responseBody).toHaveProperty('message', 'O campo \'Email\' é obrigatório')
     })
 
-    test('não deve cadastrar quando o senha não é informado', async ({ request }) => {
+    test('não deve cadastrar quando o senha não é informado', async ({ auth }) => {
         const user = {
             name: 'Carlos Henrique',
             email: 'carlos@henrique.dev',
