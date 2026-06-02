@@ -1,0 +1,27 @@
+meta {
+  name: Remove um link encurtado
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://localhost:3333/api/links/01KT31Z59JYKV5X770H4GMHRSH
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFLU1JNRVpSRDEyV01FUkZNREhRSjJZQVIiLCJleHAiOjE3ODA0NTMwNTEsImlhdCI6MTc4MDM2NjY1MX0.kSgnua43Dx7MQTu1ZvL29Gdl0XOK_l3FgDI3T6IZOEo
+}
+
+body:json {
+  {
+    "original_url": "https://www.instagram.com/papitoqa",
+    "title": "Meu Instagram"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

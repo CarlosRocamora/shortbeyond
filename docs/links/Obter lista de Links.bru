@@ -1,0 +1,27 @@
+meta {
+  name: Obter lista de Links
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3333/api/links
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFLVDMxRENDNldUS0dCN1dIREpNSkFRUkMiLCJleHAiOjE3ODA0NTI1MDQsImlhdCI6MTc4MDM2NjEwNH0.KS4IEtEn_CaX6hTFHHztBugOU7YUbnqHmFUy_litP3I
+}
+
+body:json {
+  {
+    "original_url": "https://www.instagram.com/papitoqa",
+    "title": "Meu Instagram"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

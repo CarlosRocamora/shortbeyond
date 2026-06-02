@@ -6,7 +6,7 @@ export const getUser = () => {
 
     return {
         name: `${firstName} ${lastName}`,
-        email: faker.internet.email({ firstName, lastName }).toLowerCase(),
+        email: faker.internet.email({ firstName, lastName, provider: 'papito.dev' }).toLowerCase(),
         password: 'pwd123'
     }
 }
@@ -17,11 +17,26 @@ export const getUserWithLink = () => {
 
     return {
         name: `${firstName} ${lastName}`,
-        email: faker.internet.email({ firstName, lastName }).toLowerCase(),
+        email: faker.internet.email({ firstName, lastName, provider: 'papito.dev' }).toLowerCase(),
         password: 'pwd123',
         link: {
             original_url: faker.internet.url(),
             title: faker.music.songName()
         }
+    }
+}
+
+export const getUserWithLinks = (linksCount = 1) => {
+    const firstName = faker.person.firstName()
+    const lastName = faker.person.lastName()
+
+    return {
+        name: `${firstName} ${lastName}`,
+        email: faker.internet.email({ firstName, lastName, provider: 'papito.dev' }).toLowerCase(),
+        password: 'pwd123',
+        links: faker.helpers.multiple(() => ({
+            original_url: faker.internet.url(),
+            title: faker.music.songName()
+        }), { count: linksCount })
     }
 }
